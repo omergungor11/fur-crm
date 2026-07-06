@@ -1,0 +1,477 @@
+{
+  "products": [
+    {
+      "id": "prod-1",
+      "sku": "CHESTER-01-KRD",
+      "barcode": "8680000000012",
+      "name": "Chester Deri Üçlü Koltuk",
+      "category": "Oturma Odası",
+      "basePrice": 15000,
+      "salesPrice": 28500,
+      "variants": {
+        "fabricColor": "Kiremit Deri",
+        "woodType": "Gürgen",
+        "footType": "Ceviz Tornalı",
+        "dimensions": "230x95x75 cm"
+      },
+      "stock": 8,
+      "criticalStock": 3,
+      "createdAt": "2026-06-06T11:45:18.668Z"
+    },
+    {
+      "id": "prod-2",
+      "sku": "CHESTER-01-GRS",
+      "barcode": "8680000000029",
+      "name": "Chester Kadife Üçlü Koltuk",
+      "category": "Oturma Odası",
+      "basePrice": 12000,
+      "salesPrice": 22000,
+      "variants": {
+        "fabricColor": "Koyu Gri Kadife",
+        "woodType": "Gürgen",
+        "footType": "Metal Siyah",
+        "dimensions": "230x95x75 cm"
+      },
+      "stock": 2,
+      "criticalStock": 4,
+      "createdAt": "2026-06-06T11:45:18.669Z"
+    },
+    {
+      "id": "prod-3",
+      "sku": "EGE-MASA-MESE",
+      "barcode": "8680000000036",
+      "name": "Ege Masif Yemek Masası",
+      "category": "Yemek Odası",
+      "basePrice": 8000,
+      "salesPrice": 14500,
+      "variants": {
+        "woodType": "Doğal Meşe",
+        "footType": "X Metal Siyah",
+        "dimensions": "180x90x78 cm"
+      },
+      "stock": 12,
+      "criticalStock": 2,
+      "createdAt": "2026-06-11T11:45:18.669Z"
+    },
+    {
+      "id": "prod-4",
+      "sku": "ARENA-SAND-KRM",
+      "barcode": "8680000000043",
+      "name": "Arena Sandalye (Keten)",
+      "category": "Yemek Odası",
+      "basePrice": 1500,
+      "salesPrice": 2900,
+      "variants": {
+        "fabricColor": "Krem Keten",
+        "woodType": "Meşe",
+        "footType": "Ahşap Konik"
+      },
+      "stock": 45,
+      "criticalStock": 10,
+      "createdAt": "2026-06-11T11:45:18.669Z"
+    },
+    {
+      "id": "prod-5",
+      "sku": "OSLO-BARYUM",
+      "barcode": "8680000000050",
+      "name": "Oslo Ahşap Şifonyer",
+      "category": "Yatak Odası",
+      "basePrice": 5500,
+      "salesPrice": 9800,
+      "variants": {
+        "woodType": "Ceviz Kaplama",
+        "footType": "Retro Ahşap",
+        "dimensions": "100x45x85 cm"
+      },
+      "stock": 5,
+      "criticalStock": 2,
+      "createdAt": "2026-06-21T11:45:18.669Z"
+    },
+    {
+      "id": "prod-6",
+      "sku": "MIRA-YATAK-ANTR",
+      "barcode": "8680000000067",
+      "name": "Mira Çift Kişilik Karyola",
+      "category": "Yatak Odası",
+      "basePrice": 9000,
+      "salesPrice": 16900,
+      "variants": {
+        "fabricColor": "Antrasit Dokuma",
+        "woodType": "MDF Lam",
+        "footType": "Gizli Ayak",
+        "dimensions": "160x200 cm"
+      },
+      "stock": 1,
+      "criticalStock": 3,
+      "createdAt": "2026-06-26T11:45:18.669Z"
+    }
+  ],
+  "customers": [
+    {
+      "id": "cust-1",
+      "type": "B2B",
+      "name": "Modoko Loft Tasarım Mobilya A.Ş.",
+      "phone": "0216 555 4433",
+      "email": "info@modokoloft.com",
+      "address": "Modoko Mobilyacılar Sitesi 2. Cadde No: 45, Ümraniye / İstanbul",
+      "taxOffice": "Sarıgazi V.D.",
+      "taxNo": "6220459871",
+      "createdAt": "2026-05-07T11:45:18.669Z",
+      "isDealer": true,
+      "dealerCode": "BY-3401",
+      "dealerDiscount": 25,
+      "city": "İstanbul",
+      "creditLimit": 500000
+    },
+    {
+      "id": "cust-2",
+      "type": "B2B",
+      "name": "Ankara Siteler Konsept Ltd. Şti.",
+      "phone": "0312 344 1122",
+      "email": "muhasebe@sitelerkonsept.com",
+      "address": "Siteler Mahallesi Demirhendek Caddesi No: 112, Altındağ / Ankara",
+      "taxOffice": "Ulus V.D.",
+      "taxNo": "0750431223",
+      "createdAt": "2026-05-22T11:45:18.669Z",
+      "isDealer": true,
+      "dealerCode": "BY-0601",
+      "dealerDiscount": 20,
+      "city": "Ankara",
+      "creditLimit": 300000
+    },
+    {
+      "id": "cust-3",
+      "type": "B2C",
+      "name": "Selin Karaca",
+      "phone": "0532 999 8877",
+      "email": "selin.karaca@gmail.com",
+      "address": "Atatürk Mahallesi, Zambak Sokak No: 8/12, Kadıköy / İstanbul",
+      "taxNo": "11122233344",
+      "createdAt": "2026-06-16T11:45:18.669Z"
+    },
+    {
+      "id": "cust-4",
+      "type": "B2C",
+      "name": "Murat Öztürk",
+      "phone": "0544 123 4567",
+      "email": "murat.ozturk@hotmail.com",
+      "address": "Çankaya Mahallesi, Kuğu Park Pasajı Apt. 4, Çankaya / Ankara",
+      "taxNo": "55566677788",
+      "createdAt": "2026-07-01T11:45:18.669Z"
+    }
+  ],
+  "transactions": [
+    {
+      "id": "trans-1",
+      "customerId": "cust-1",
+      "type": "DEBT",
+      "amount": 114000,
+      "date": "2026-06-21",
+      "description": "FAT-2026-0001 nolu Fatura Satış Tutarı (4x Chester Deri)",
+      "documentId": "doc-1",
+      "createdAt": "2026-06-21T11:45:18.669Z"
+    },
+    {
+      "id": "trans-2",
+      "customerId": "cust-1",
+      "type": "COLLECTION",
+      "amount": 50000,
+      "paymentMethod": "TRANSFER",
+      "date": "2026-06-22",
+      "description": "Banka Havalesi ile Kısmi Tahsilat",
+      "createdAt": "2026-06-22T11:45:18.669Z"
+    },
+    {
+      "id": "trans-3",
+      "customerId": "cust-2",
+      "type": "DEBT",
+      "amount": 46100,
+      "date": "2026-06-26",
+      "description": "FAT-2026-0002 nolu Fatura Satış Tutarı (1x Masa, 6x Sandalye, 1x Şifonyer)",
+      "documentId": "doc-2",
+      "createdAt": "2026-06-26T11:45:18.669Z"
+    },
+    {
+      "id": "trans-4",
+      "customerId": "cust-2",
+      "type": "COLLECTION",
+      "amount": 46100,
+      "paymentMethod": "CARD",
+      "date": "2026-06-27",
+      "description": "Pos Çekimi - Fatura Kapatma (FAT-2026-0002)",
+      "createdAt": "2026-06-27T11:45:18.669Z"
+    },
+    {
+      "id": "trans-5",
+      "customerId": "cust-3",
+      "type": "DEBT",
+      "amount": 22000,
+      "date": "2026-07-02",
+      "description": "SIP-2026-0003 nolu Sipariş Avans Borcu",
+      "documentId": "doc-3",
+      "createdAt": "2026-07-02T11:45:18.669Z"
+    },
+    {
+      "id": "trans-6",
+      "customerId": "cust-3",
+      "type": "COLLECTION",
+      "amount": 10000,
+      "paymentMethod": "CASH",
+      "date": "2026-07-02",
+      "description": "Elden Alınan Kaparo / Nakit Tahsilat",
+      "createdAt": "2026-07-02T11:45:18.669Z"
+    },
+    {
+      "customerId": "cust-1",
+      "type": "COLLECTION",
+      "amount": 4000,
+      "paymentMethod": "CARD",
+      "date": "2026-07-06",
+      "dueDate": "2026-07-05",
+      "description": "kapora",
+      "id": "trans-1783356366829",
+      "createdAt": "2026-07-06T16:46:06.829Z"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-1",
+      "type": "INVOICE",
+      "documentNo": "FAT-2026-0001",
+      "customerId": "cust-1",
+      "date": "2026-06-21",
+      "dueDate": "2026-07-21",
+      "status": "PENDING",
+      "items": [
+        {
+          "productId": "prod-1",
+          "sku": "CHESTER-01-KRD",
+          "name": "Chester Deri Üçlü Koltuk",
+          "variantText": "Kiremit Deri, Ahşap Ceviz",
+          "quantity": 4,
+          "price": 28500,
+          "discountRate": 0,
+          "kdvRate": 20,
+          "totalPrice": 114000
+        }
+      ],
+      "subtotal": 114000,
+      "discountTotal": 0,
+      "kdvTotal": 22800,
+      "grandTotal": 136800,
+      "notes": "Kargo ve montaj alıcıya aittir. Ödeme vadesi 30 gündür.",
+      "createdAt": "2026-06-21T11:45:18.669Z"
+    },
+    {
+      "id": "doc-2",
+      "type": "INVOICE",
+      "documentNo": "FAT-2026-0002",
+      "customerId": "cust-2",
+      "date": "2026-06-26",
+      "dueDate": "2026-07-01",
+      "status": "PAID",
+      "items": [
+        {
+          "productId": "prod-3",
+          "sku": "EGE-MASA-MESE",
+          "name": "Ege Masif Yemek Masası",
+          "variantText": "Doğal Meşe, X Metal Siyah",
+          "quantity": 1,
+          "price": 14500,
+          "discountRate": 0,
+          "kdvRate": 20,
+          "totalPrice": 14500
+        },
+        {
+          "productId": "prod-4",
+          "sku": "ARENA-SAND-KRM",
+          "name": "Arena Sandalye (Keten)",
+          "variantText": "Krem Keten, Konik Ahşap",
+          "quantity": 6,
+          "price": 2900,
+          "discountRate": 10,
+          "kdvRate": 20,
+          "totalPrice": 15660
+        },
+        {
+          "productId": "prod-5",
+          "sku": "OSLO-BARYUM",
+          "name": "Oslo Ahşap Şifonyer",
+          "variantText": "Ceviz Kaplama",
+          "quantity": 1,
+          "price": 9800,
+          "discountRate": 0,
+          "kdvRate": 20,
+          "totalPrice": 9800
+        }
+      ],
+      "subtotal": 39960,
+      "discountTotal": 1740,
+      "kdvTotal": 7992,
+      "grandTotal": 47952,
+      "notes": "Mağaza teslim. Ödeme tamamlanmıştır.",
+      "createdAt": "2026-06-26T11:45:18.669Z"
+    },
+    {
+      "id": "doc-3",
+      "type": "ORDER",
+      "documentNo": "SIP-2026-0003",
+      "customerId": "cust-3",
+      "date": "2026-07-02",
+      "dueDate": "2026-07-16",
+      "status": "PRODUCTION",
+      "items": [
+        {
+          "productId": "prod-2",
+          "sku": "CHESTER-01-GRS",
+          "name": "Chester Kadife Üçlü Koltuk",
+          "variantText": "Koyu Gri Kadife, Metal Siyah Ayak",
+          "quantity": 1,
+          "price": 22000,
+          "discountRate": 0,
+          "kdvRate": 20,
+          "totalPrice": 22000
+        }
+      ],
+      "subtotal": 22000,
+      "discountTotal": 0,
+      "kdvTotal": 4400,
+      "grandTotal": 26400,
+      "notes": "Kumaş döşeme aşamasında. 10.000 TL nakit kaparo alındı.",
+      "createdAt": "2026-07-02T11:45:18.669Z"
+    },
+    {
+      "id": "doc-4",
+      "type": "OFFER",
+      "documentNo": "TEK-2026-0004",
+      "customerId": "cust-4",
+      "date": "2026-07-05",
+      "status": "OFFER_PENDING",
+      "items": [
+        {
+          "productId": "prod-6",
+          "sku": "MIRA-YATAK-ANTR",
+          "name": "Mira Çift Kişilik Karyola",
+          "variantText": "Antrasit Dokuma",
+          "quantity": 1,
+          "price": 16900,
+          "discountRate": 5,
+          "kdvRate": 20,
+          "totalPrice": 16055
+        }
+      ],
+      "subtotal": 16055,
+      "discountTotal": 845,
+      "kdvTotal": 3211,
+      "grandTotal": 19266,
+      "notes": "Müşteri dönüş bekliyor. Nakliye hariç fiyat verilmiştir.",
+      "createdAt": "2026-07-05T11:45:18.669Z"
+    }
+  ],
+  "staff": [
+    {
+      "id": "staff-1",
+      "name": "Ahmet Yılmaz",
+      "phone": "0532 111 2233",
+      "email": "ahmet.yilmaz@furcrm.com",
+      "department": "Yönetim",
+      "role": "ADMIN",
+      "salary": 65000,
+      "status": "ACTIVE",
+      "permissions": [
+        "products.view",
+        "products.edit",
+        "customers.view",
+        "customers.edit",
+        "cari.view",
+        "cari.edit",
+        "documents.view",
+        "documents.edit",
+        "reports.view",
+        "dealers.view",
+        "staff.view",
+        "staff.edit"
+      ],
+      "createdAt": "2026-03-28T11:45:18.669Z"
+    },
+    {
+      "id": "staff-2",
+      "name": "Ayşe Demir",
+      "phone": "0533 222 3344",
+      "email": "ayse.demir@furcrm.com",
+      "department": "Muhasebe",
+      "role": "ACCOUNTING",
+      "salary": 45000,
+      "status": "ACTIVE",
+      "permissions": [
+        "customers.view",
+        "cari.view",
+        "cari.edit",
+        "documents.view",
+        "documents.edit",
+        "reports.view",
+        "staff.view"
+      ],
+      "createdAt": "2026-04-17T11:45:18.669Z"
+    },
+    {
+      "id": "staff-3",
+      "name": "Mehmet Karadeniz",
+      "phone": "0544 333 4455",
+      "email": "mehmet.usta@furcrm.com",
+      "department": "Üretimhane",
+      "role": "PRODUCTION",
+      "salary": 38000,
+      "status": "ACTIVE",
+      "permissions": [
+        "products.view",
+        "documents.view"
+      ],
+      "createdAt": "2026-05-07T11:45:18.669Z"
+    },
+    {
+      "id": "staff-4",
+      "name": "Canan Kaya",
+      "phone": "0505 444 5566",
+      "email": "canan.kaya@furcrm.com",
+      "department": "Satış & Pazarlama",
+      "role": "SALES",
+      "salary": 35000,
+      "status": "ACTIVE",
+      "permissions": [
+        "products.view",
+        "products.edit",
+        "customers.view",
+        "customers.edit",
+        "documents.view",
+        "documents.edit",
+        "dealers.view"
+      ],
+      "createdAt": "2026-05-27T11:45:18.669Z"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "crm-1",
+      "customerId": "cust-1",
+      "date": "2026-07-01",
+      "type": "MEETING",
+      "notes": "Mağaza ziyareti yapıldı. Chester koltuk takımlarının nubuk kumaş varyasyonları incelendi. 3 takım için fiyat teklifi talep ettiler.",
+      "nextFollowUpDate": "2026-07-08",
+      "status": "COMPLETED",
+      "staffId": "staff-4",
+      "createdAt": "2026-07-01T11:45:18.669Z"
+    },
+    {
+      "id": "crm-2",
+      "customerId": "cust-2",
+      "date": "2026-07-03",
+      "type": "PHONE",
+      "notes": "Yeni sezon masif yemek masaları ile ilgili telefon görüşmesi yapıldı. Numune gönderimi talep ettiler.",
+      "nextFollowUpDate": "2026-07-11",
+      "status": "PENDING",
+      "staffId": "staff-4",
+      "createdAt": "2026-07-03T11:45:18.669Z"
+    }
+  ]
+}
