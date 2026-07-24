@@ -5,7 +5,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { Customer, Product, CariTransaction, Document, Staff, CrmInteraction } from '../types';
+import { Customer, Product, CariTransaction, Document, Staff, CrmInteraction, InstallmentPlan, Installment } from '../types';
 
 const DB_FILE_PATH = path.join(process.cwd(), 'db.json');
 
@@ -16,6 +16,7 @@ interface DatabaseSchema {
   documents: Document[];
   staff: Staff[];
   interactions: CrmInteraction[];
+  installmentPlans: InstallmentPlan[];
 }
 
 // Seed data
@@ -480,7 +481,8 @@ export class Database {
           transactions: initialTransactions,
           documents: initialDocuments,
           staff: initialStaff,
-          interactions: initialInteractions
+          interactions: initialInteractions,
+          installmentPlans: []
         };
         fs.writeFileSync(DB_FILE_PATH, JSON.stringify(initialDb, null, 2), 'utf-8');
         return initialDb;
@@ -499,11 +501,17 @@ export class Database {
         db.interactions = initialInteractions;
         this.save(db);
       }
-      
+
+      // Dynamic migration if installmentPlans is missing
+      if (!db.installmentPlans) {
+        db.installmentPlans = [];
+        this.save(db);
+      }
+
       return db;
     } catch (error) {
       console.error('Error loading database:', error);
-      return { products: [], customers: [], transactions: [], documents: [], staff: [], interactions: [] };
+      return { products: [], customers: [], transactions: [], documents: [], staff: [], interactions: [], installmentPlans: [] };
     }
   }
 
@@ -869,6 +877,130 @@ export class Database {
     const db = this.load();
     if (!db.interactions) return;
     db.interactions = db.interactions.filter(x => x.id !== id);
+    this.save(db);
+  }
+
+  // INSTALLMENT PLANS (Veresiye Defteri / Elden Taksit)
+  public static getInstallmentPlans(): InstallmentPlan[] {
+    return this.load().installmentPlans || [];
+  }
+
+  public static addInstallmentPlan(data: {
+    customerId: string;
+    title: string;
+    totalAmount: number;
+    downPayment?: number;
+    installmentCount: number;
+    firstDueDate: string;
+    notes?: string;
+  }): InstallmentPlan {
+    const db = this.load();
+    if (!db.installmentPlans) db.installmentPlans = [];
+
+    const downPayment = data.downPayment || 0;
+    const financedAmount = data.totalAmount - downPayment;
+    if (data.totalAmount <= 0) throw new Error('Toplam tutar sıfırdan büyük olmalıdır.');
+    if (financedAmount <= 0) throw new Error('Peşinat, toplam tutardan küçük olmalıdır.');
+    if (!data.installmentCount || data.installmentCount < 1) throw new Error('Taksit sayısı en az 1 olmalıdır.');
+    if (!data.firstDueDate) throw new Error('İlk taksit vade tarihi gereklidir.');
+
+    // Eşit taksitler; kuruş farkı son taksite eklenir
+    const baseAmount = Math.floor((financedAmount / data.installmentCount) * 100) / 100;
+    const installments: Installment[] = [];
+    for (let i = 0; i < data.installmentCount; i++) {
+      const due = new Date(data.firstDueDate);
+      due.setMonth(due.getMonth() + i);
+      const isLast = i === data.installmentCount - 1;
+      installments.push({
+        no: i + 1,
+        dueDate: due.toISOString().split('T')[0],
+        amount: isLast
+          ? Math.round((financedAmount - baseAmount * (data.installmentCount - 1)) * 100) / 100
+          : baseAmount,
+        paidAmount: 0,
+        status: 'PENDING'
+      });
+    }
+
+    const newPlan: InstallmentPlan = {
+      id: `inst-${Date.now()}`,
+      customerId: data.customerId,
+      title: data.title,
+      totalAmount: data.totalAmount,
+      downPayment,
+      installments,
+      notes: data.notes,
+      status: 'ACTIVE',
+      createdAt: new Date().toISOString()
+    };
+    db.installmentPlans.push(newPlan);
+
+    // Cari entegrasyon: toplam tutar borç, peşinat varsa tahsilat olarak işlenir
+    const today = new Date().toISOString().split('T')[0];
+    this.addTransactionInternal(db, {
+      customerId: newPlan.customerId,
+      type: 'DEBT',
+      amount: newPlan.totalAmount,
+      date: today,
+      dueDate: installments[installments.length - 1].dueDate,
+      description: `Veresiye Defteri: ${newPlan.title} (${data.installmentCount} Taksit)`,
+      documentId: newPlan.id
+    });
+    if (downPayment > 0) {
+      this.addTransactionInternal(db, {
+        customerId: newPlan.customerId,
+        type: 'COLLECTION',
+        amount: downPayment,
+        paymentMethod: 'CASH',
+        date: today,
+        description: `Veresiye Peşinatı (Elden): ${newPlan.title}`,
+        documentId: newPlan.id
+      });
+    }
+
+    this.save(db);
+    return newPlan;
+  }
+
+  public static payInstallment(planId: string, installmentNo: number, amount: number, date?: string): InstallmentPlan {
+    const db = this.load();
+    if (!db.installmentPlans) db.installmentPlans = [];
+    const plan = db.installmentPlans.find(p => p.id === planId);
+    if (!plan) throw new Error('Veresiye kaydı bulunamadı.');
+
+    const installment = plan.installments.find(i => i.no === installmentNo);
+    if (!installment) throw new Error('Taksit bulunamadı.');
+    if (installment.status === 'PAID') throw new Error('Bu taksit zaten ödenmiş.');
+    if (!amount || amount <= 0) throw new Error('Ödeme tutarı sıfırdan büyük olmalıdır.');
+
+    const paymentDate = date || new Date().toISOString().split('T')[0];
+    installment.paidAmount = Math.round((installment.paidAmount + amount) * 100) / 100;
+    installment.paidDate = paymentDate;
+    installment.status = installment.paidAmount >= installment.amount - 0.005 ? 'PAID' : 'PARTIAL';
+
+    plan.status = plan.installments.every(i => i.status === 'PAID') ? 'COMPLETED' : 'ACTIVE';
+
+    // Cari entegrasyon: elden taksit tahsilatı
+    this.addTransactionInternal(db, {
+      customerId: plan.customerId,
+      type: 'COLLECTION',
+      amount,
+      paymentMethod: 'CASH',
+      date: paymentDate,
+      description: `Elden Taksit Tahsilatı: ${plan.title} - ${installmentNo}. Taksit`,
+      documentId: plan.id
+    });
+
+    this.save(db);
+    return plan;
+  }
+
+  public static deleteInstallmentPlan(id: string): void {
+    const db = this.load();
+    if (!db.installmentPlans) return;
+    db.installmentPlans = db.installmentPlans.filter(p => p.id !== id);
+    // Plana bağlı cari hareketleri de geri al
+    db.transactions = db.transactions.filter(t => t.documentId !== id);
     this.save(db);
   }
 }

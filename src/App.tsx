@@ -40,7 +40,8 @@ import {
   Lock,
   Wrench,
   MessageSquare,
-  Award
+  Award,
+  BookOpen
 } from 'lucide-react';
 import {
   Customer,
@@ -55,16 +56,18 @@ import {
   DocumentType,
   TransactionType,
   Staff,
-  StaffRole
+  StaffRole,
+  InstallmentPlan
 } from './types';
 import ProductionPanel from './components/ProductionPanel';
 import StaffPerformancePanel from './components/StaffPerformancePanel';
 import CrmInteractionsPanel from './components/CrmInteractionsPanel';
+import InstallmentsPanel from './components/InstallmentsPanel';
 import { CrmInteraction } from './types';
 
 export default function App() {
   // Current active tab
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'products' | 'customers' | 'cari' | 'documents' | 'reports' | 'dealers' | 'staff' | 'production' | 'performance' | 'crm_interactions'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'products' | 'customers' | 'cari' | 'installments' | 'documents' | 'reports' | 'dealers' | 'staff' | 'production' | 'performance' | 'crm_interactions'>('dashboard');
 
   // State arrays loaded from server
   const [products, setProducts] = useState<Product[]>([]);
@@ -73,6 +76,7 @@ export default function App() {
   const [documents, setDocuments] = useState<Document[]>([]);
   const [staff, setStaff] = useState<Staff[]>([]);
   const [interactions, setInteractions] = useState<CrmInteraction[]>([]);
+  const [installmentPlans, setInstallmentPlans] = useState<InstallmentPlan[]>([]);
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -179,14 +183,15 @@ export default function App() {
     setLoading(true);
     setErrorMsg(null);
     try {
-      const [resProd, resCust, resTx, resDoc, resStats, resStaff, resInteractions] = await Promise.all([
+      const [resProd, resCust, resTx, resDoc, resStats, resStaff, resInteractions, resInstallments] = await Promise.all([
         fetch('/api/products').then(r => r.json()),
         fetch('/api/customers').then(r => r.json()),
         fetch('/api/transactions').then(r => r.json()),
         fetch('/api/documents').then(r => r.json()),
         fetch('/api/dashboard').then(r => r.json()),
         fetch('/api/staff').then(r => r.json()),
-        fetch('/api/interactions').then(r => r.json())
+        fetch('/api/interactions').then(r => r.json()),
+        fetch('/api/installments').then(r => r.json())
       ]);
 
       if (Array.isArray(resProd)) setProducts(resProd);
@@ -195,6 +200,7 @@ export default function App() {
       if (Array.isArray(resDoc)) setDocuments(resDoc);
       if (Array.isArray(resStaff)) setStaff(resStaff);
       if (Array.isArray(resInteractions)) setInteractions(resInteractions);
+      if (Array.isArray(resInstallments)) setInstallmentPlans(resInstallments);
       if (resStats && !resStats.error) setStats(resStats);
     } catch (err) {
       console.error('Error fetching data from API:', err);
@@ -207,6 +213,50 @@ export default function App() {
   useEffect(() => {
     fetchData();
   }, []);
+
+  // --- INSTALLMENT PLAN (VERESİYE DEFTERİ) ACTIONS ---
+  const handleAddInstallmentPlan = async (payload: {
+    customerId: string;
+    title: string;
+    totalAmount: number;
+    downPayment: number;
+    installmentCount: number;
+    firstDueDate: string;
+    notes?: string;
+  }) => {
+    const response = await fetch('/api/installments', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) {
+      const err = await response.json().catch(() => null);
+      throw new Error(err?.error || 'Veresiye kaydı oluşturulamadı.');
+    }
+    fetchData();
+  };
+
+  const handlePayInstallment = async (planId: string, installmentNo: number, amount: number, date: string) => {
+    const response = await fetch(`/api/installments/${planId}/pay`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ installmentNo, amount, date })
+    });
+    if (!response.ok) {
+      const err = await response.json().catch(() => null);
+      throw new Error(err?.error || 'Tahsilat kaydedilemedi.');
+    }
+    fetchData();
+  };
+
+  const handleDeleteInstallmentPlan = async (id: string) => {
+    try {
+      await fetch(`/api/installments/${id}`, { method: 'DELETE' });
+      fetchData();
+    } catch (err) {
+      alert('Veresiye kaydı silinemedi.');
+    }
+  };
 
   // --- CRM INTERACTION ACTIONS ---
   const handleAddInteraction = async (payload: Omit<CrmInteraction, 'id' | 'createdAt'>) => {
@@ -807,6 +857,18 @@ export default function App() {
           </button>
 
           <button
+            onClick={() => { setActiveTab('installments'); setViewingDoc(null); }}
+            className={`w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all duration-200 ${
+              activeTab === 'installments'
+                ? 'bg-[#D4A373] text-white font-medium shadow-md'
+                : 'text-white/70 hover:bg-white/5 hover:text-white'
+            }`}
+          >
+            <BookOpen className="w-5 h-5" />
+            <span>Veresiye Defteri</span>
+          </button>
+
+          <button
             onClick={() => { setActiveTab('documents'); setViewingDoc(null); }}
             className={`w-full text-left px-4 py-3 rounded-xl flex items-center gap-3 transition-all duration-200 ${
               activeTab === 'documents'
@@ -915,6 +977,7 @@ export default function App() {
               {activeTab === 'products' && 'Ürün ve Stok Yönetimi'}
               {activeTab === 'customers' && 'Müşteri Yönetimi (CRM)'}
               {activeTab === 'cari' && 'Cari Hesap ve Finans Takibi'}
+              {activeTab === 'installments' && 'Veresiye Defteri (Elden Taksit)'}
               {activeTab === 'documents' && 'Sipariş ve Fatura Süreçleri'}
               {activeTab === 'dealers' && 'Bayiler ve B2B Yönetimi'}
               {activeTab === 'reports' && 'Raporlama & Kar Analizi'}
@@ -928,6 +991,7 @@ export default function App() {
               {activeTab === 'products' && 'Mobilyalara özel varyant, ölçü ve gerçek zamanlı kritik stok takibi.'}
               {activeTab === 'customers' && 'B2B and B2C müşteri kartları, işlem geçmişleri ve cari bakiye durumları.'}
               {activeTab === 'cari' && 'Müşteri ödemeleri, tahsilatlar, borç/alacak takipleri ve cari ekstreler.'}
+              {activeTab === 'installments' && 'Elden taksitle ödeme yapan müşterilerin taksit planları, vade ve tahsilat takibi.'}
               {activeTab === 'documents' && 'Teklif hazırlama, üretime sipariş geçme, faturalandırma ve Tevkifat/KDV desteği.'}
               {activeTab === 'dealers' && 'Bayi unvanları, anlaşmalı iskonto oranları, teminat limitleri ve cari hesap durumları.'}
               {activeTab === 'reports' && 'Günlük, haftalık, aylık periyotlarda brüt karlar, tahsilat, ciro ve KDV raporları.'}
@@ -2722,6 +2786,18 @@ export default function App() {
                     alert('Sipariş güncellenirken bir hata oluştu.');
                   }
                 }}
+              />
+            )}
+
+            {/* -------------------- TAB: INSTALLMENTS / VERESİYE DEFTERİ -------------------- */}
+            {activeTab === 'installments' && (
+              <InstallmentsPanel
+                plans={installmentPlans}
+                customers={customers}
+                formatCurrency={formatCurrency}
+                onAddPlan={handleAddInstallmentPlan}
+                onPayInstallment={handlePayInstallment}
+                onDeletePlan={handleDeleteInstallmentPlan}
               />
             )}
 

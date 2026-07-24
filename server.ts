@@ -258,6 +258,44 @@ async function startServer() {
     }
   });
 
+  // INSTALLMENT PLANS API (Veresiye Defteri / Elden Taksit)
+  app.get('/api/installments', (req, res) => {
+    try {
+      const list = Database.getInstallmentPlans();
+      res.json(list);
+    } catch (error: any) {
+      res.status(500).json({ error: error.message });
+    }
+  });
+
+  app.post('/api/installments', (req, res) => {
+    try {
+      const created = Database.addInstallmentPlan(req.body);
+      res.status(201).json(created);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.post('/api/installments/:id/pay', (req, res) => {
+    try {
+      const { installmentNo, amount, date } = req.body;
+      const updated = Database.payInstallment(req.params.id, installmentNo, amount, date);
+      res.json(updated);
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
+  app.delete('/api/installments/:id', (req, res) => {
+    try {
+      Database.deleteInstallmentPlan(req.params.id);
+      res.json({ success: true });
+    } catch (error: any) {
+      res.status(400).json({ error: error.message });
+    }
+  });
+
   // DASHBOARD AGGREGATED STATS API
   app.get('/api/dashboard', (req, res) => {
     try {

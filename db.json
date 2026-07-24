@@ -104,6 +104,74 @@
       "stock": 1,
       "criticalStock": 3,
       "createdAt": "2026-06-26T11:45:18.669Z"
+    },
+    {
+      "id": "prod-7",
+      "sku": "NORDIC-TV-CVZ",
+      "barcode": "8680000000074",
+      "name": "Nordic TV Ünitesi",
+      "category": "Oturma Odası",
+      "basePrice": 4500,
+      "salesPrice": 8200,
+      "variants": {
+        "woodType": "Ceviz Kaplama",
+        "footType": "Ahşap Konik",
+        "dimensions": "180x40x48 cm"
+      },
+      "stock": 9,
+      "criticalStock": 3,
+      "createdAt": "2026-06-28T09:15:00.000Z"
+    },
+    {
+      "id": "prod-8",
+      "sku": "LOTUS-BERJER-YSL",
+      "barcode": "8680000000081",
+      "name": "Lotus Berjer",
+      "category": "Oturma Odası",
+      "basePrice": 3200,
+      "salesPrice": 6400,
+      "variants": {
+        "fabricColor": "Zümrüt Yeşili Kadife",
+        "woodType": "Kayın",
+        "footType": "Ahşap Tornalı",
+        "dimensions": "78x80x100 cm"
+      },
+      "stock": 3,
+      "criticalStock": 4,
+      "createdAt": "2026-07-01T10:30:00.000Z"
+    },
+    {
+      "id": "prod-9",
+      "sku": "PERA-GARD-6KPK",
+      "barcode": "8680000000098",
+      "name": "Pera 6 Kapaklı Gardırop",
+      "category": "Yatak Odası",
+      "basePrice": 11000,
+      "salesPrice": 19500,
+      "variants": {
+        "woodType": "Beyaz Lake / Meşe",
+        "dimensions": "270x60x210 cm"
+      },
+      "stock": 4,
+      "criticalStock": 2,
+      "createdAt": "2026-07-03T14:00:00.000Z"
+    },
+    {
+      "id": "prod-10",
+      "sku": "LINA-KITAPLIK",
+      "barcode": "8680000000104",
+      "name": "Lina Kitaplık",
+      "category": "Çalışma Odası",
+      "basePrice": 2400,
+      "salesPrice": 4700,
+      "variants": {
+        "woodType": "Doğal Meşe",
+        "footType": "Metal Siyah",
+        "dimensions": "90x35x180 cm"
+      },
+      "stock": 14,
+      "criticalStock": 5,
+      "createdAt": "2026-07-05T08:45:00.000Z"
     }
   ],
   "customers": [
@@ -158,6 +226,58 @@
       "address": "Çankaya Mahallesi, Kuğu Park Pasajı Apt. 4, Çankaya / Ankara",
       "taxNo": "55566677788",
       "createdAt": "2026-07-01T11:45:18.669Z"
+    },
+    {
+      "id": "cust-5",
+      "type": "B2B",
+      "name": "İzmir Ege Mobilya Pazarlama Ltd. Şti.",
+      "phone": "0232 458 7788",
+      "email": "satinalma@egemobilya.com",
+      "address": "Karabağlar Mobilyacılar Sitesi 5. Sokak No: 23, Karabağlar / İzmir",
+      "taxOffice": "Karabağlar V.D.",
+      "taxNo": "4630218855",
+      "createdAt": "2026-06-02T09:20:00.000Z",
+      "isDealer": true,
+      "dealerCode": "BY-3501",
+      "dealerDiscount": 18,
+      "city": "İzmir",
+      "creditLimit": 250000
+    },
+    {
+      "id": "cust-6",
+      "type": "B2B",
+      "name": "Bursa İnegöl Dekor Mobilya A.Ş.",
+      "phone": "0224 715 3344",
+      "email": "info@inegoldekor.com",
+      "address": "Yeniceköy Mahallesi Mobilya Bulvarı No: 78, İnegöl / Bursa",
+      "taxOffice": "İnegöl V.D.",
+      "taxNo": "1840556677",
+      "createdAt": "2026-06-10T13:40:00.000Z",
+      "isDealer": true,
+      "dealerCode": "BY-1601",
+      "dealerDiscount": 22,
+      "city": "Bursa",
+      "creditLimit": 400000
+    },
+    {
+      "id": "cust-7",
+      "type": "B2C",
+      "name": "Elif Şahin",
+      "phone": "0505 321 6789",
+      "email": "elif.sahin@gmail.com",
+      "address": "Bahçelievler Mahallesi, Gül Sokak No: 14/3, Bahçelievler / İstanbul",
+      "taxNo": "22233344455",
+      "createdAt": "2026-07-08T10:10:00.000Z"
+    },
+    {
+      "id": "cust-8",
+      "type": "B2C",
+      "name": "Kerem Aydın",
+      "phone": "0533 765 4321",
+      "email": "kerem.aydin@outlook.com",
+      "address": "Alsancak Mahallesi, Kıbrıs Şehitleri Caddesi No: 42/7, Konak / İzmir",
+      "taxNo": "66677788899",
+      "createdAt": "2026-07-20T15:30:00.000Z"
     }
   ],
   "transactions": [
@@ -231,6 +351,117 @@
       "description": "kapora",
       "id": "trans-1783356366829",
       "createdAt": "2026-07-06T16:46:06.829Z"
+    },
+    {
+      "id": "trans-7",
+      "customerId": "cust-1",
+      "type": "DEBT",
+      "amount": 15660,
+      "date": "2026-06-30",
+      "description": "SIP-2026-0008 nolu Sipariş Bedeli (6x Arena Sandalye - Bayi İskontolu)",
+      "documentId": "doc-8",
+      "createdAt": "2026-06-30T09:00:00.000Z"
+    },
+    {
+      "id": "trans-8",
+      "customerId": "cust-6",
+      "type": "DEBT",
+      "amount": 36504,
+      "date": "2026-07-10",
+      "description": "SIP-2026-0005 nolu Sipariş Bedeli (2x Pera Gardırop)",
+      "documentId": "doc-5",
+      "createdAt": "2026-07-10T10:20:00.000Z"
+    },
+    {
+      "id": "trans-9",
+      "customerId": "cust-6",
+      "type": "COLLECTION",
+      "amount": 20000,
+      "paymentMethod": "TRANSFER",
+      "date": "2026-07-11",
+      "description": "Havale - Sipariş Kaporası (SIP-2026-0005)",
+      "createdAt": "2026-07-11T14:35:00.000Z"
+    },
+    {
+      "id": "trans-10",
+      "customerId": "cust-7",
+      "type": "DEBT",
+      "amount": 20280,
+      "date": "2026-07-12",
+      "description": "SIP-2026-0006 nolu Sipariş Bedeli (1x Mira Karyola)",
+      "documentId": "doc-6",
+      "createdAt": "2026-07-12T11:00:00.000Z"
+    },
+    {
+      "id": "trans-11",
+      "customerId": "cust-7",
+      "type": "COLLECTION",
+      "amount": 20280,
+      "paymentMethod": "CARD",
+      "date": "2026-07-12",
+      "description": "Pos Çekimi - Peşin Ödeme (SIP-2026-0006)",
+      "createdAt": "2026-07-12T11:10:00.000Z"
+    },
+    {
+      "id": "trans-12",
+      "customerId": "cust-4",
+      "type": "DEBT",
+      "amount": 17520,
+      "date": "2026-07-08",
+      "description": "SIP-2026-0007 nolu Sipariş Bedeli (Berjer + TV Ünitesi)",
+      "documentId": "doc-7",
+      "createdAt": "2026-07-08T16:45:00.000Z"
+    },
+    {
+      "id": "trans-13",
+      "customerId": "cust-5",
+      "type": "DEBT",
+      "amount": 75168,
+      "date": "2026-07-18",
+      "description": "FAT-2026-0009 nolu Fatura Satış Tutarı (Yemek Odası Toplu Sipariş)",
+      "documentId": "doc-9",
+      "createdAt": "2026-07-18T09:30:00.000Z"
+    },
+    {
+      "id": "trans-14",
+      "customerId": "cust-5",
+      "type": "COLLECTION",
+      "amount": 30000,
+      "paymentMethod": "BOND",
+      "date": "2026-07-19",
+      "dueDate": "2026-09-15",
+      "description": "Senet ile Kısmi Tahsilat (Vade: 15.09.2026)",
+      "createdAt": "2026-07-19T13:00:00.000Z"
+    },
+    {
+      "id": "trans-15",
+      "customerId": "cust-3",
+      "type": "COLLECTION",
+      "amount": 5640,
+      "paymentMethod": "CARD",
+      "date": "2026-07-23",
+      "description": "Pos Çekimi - Fatura Kapatma (FAT-2026-0010)",
+      "createdAt": "2026-07-23T15:20:00.000Z"
+    },
+    {
+      "id": "trans-16",
+      "customerId": "cust-8",
+      "type": "DEBT",
+      "amount": 9840,
+      "date": "2026-07-24",
+      "description": "FAT-2026-0011 nolu Fatura Satış Tutarı (1x Nordic TV Ünitesi)",
+      "documentId": "doc-11",
+      "createdAt": "2026-07-24T10:05:00.000Z"
+    },
+    {
+      "id": "trans-17",
+      "customerId": "cust-8",
+      "type": "COLLECTION",
+      "amount": 9840,
+      "paymentMethod": "CASH",
+      "date": "2026-07-24",
+      "description": "Nakit Tahsilat - Fatura Kapatma (FAT-2026-0011)",
+      "createdAt": "2026-07-24T10:10:00.000Z"
     }
   ],
   "documents": [
@@ -260,7 +491,8 @@
       "kdvTotal": 22800,
       "grandTotal": 136800,
       "notes": "Kargo ve montaj alıcıya aittir. Ödeme vadesi 30 gündür.",
-      "createdAt": "2026-06-21T11:45:18.669Z"
+      "createdAt": "2026-06-21T11:45:18.669Z",
+      "staffId": "staff-4"
     },
     {
       "id": "doc-2",
@@ -310,7 +542,8 @@
       "kdvTotal": 7992,
       "grandTotal": 47952,
       "notes": "Mağaza teslim. Ödeme tamamlanmıştır.",
-      "createdAt": "2026-06-26T11:45:18.669Z"
+      "createdAt": "2026-06-26T11:45:18.669Z",
+      "staffId": "staff-4"
     },
     {
       "id": "doc-3",
@@ -338,7 +571,11 @@
       "kdvTotal": 4400,
       "grandTotal": 26400,
       "notes": "Kumaş döşeme aşamasında. 10.000 TL nakit kaparo alındı.",
-      "createdAt": "2026-07-02T11:45:18.669Z"
+      "createdAt": "2026-07-02T11:45:18.669Z",
+      "staffId": "staff-4",
+      "assignedStaffId": "staff-3",
+      "estimatedDeliveryDate": "2026-07-30",
+      "productionNotes": "Döşemede çift dikiş uygulanacak. Kumaş: Koyu gri kadife (Rulo No: KD-2214)."
     },
     {
       "id": "doc-4",
@@ -365,7 +602,299 @@
       "kdvTotal": 3211,
       "grandTotal": 19266,
       "notes": "Müşteri dönüş bekliyor. Nakliye hariç fiyat verilmiştir.",
-      "createdAt": "2026-07-05T11:45:18.669Z"
+      "createdAt": "2026-07-05T11:45:18.669Z",
+      "staffId": "staff-6"
+    },
+    {
+      "id": "doc-5",
+      "type": "ORDER",
+      "documentNo": "SIP-2026-0005",
+      "customerId": "cust-6",
+      "date": "2026-07-10",
+      "dueDate": "2026-08-05",
+      "status": "PRODUCTION",
+      "items": [
+        {
+          "productId": "prod-9",
+          "sku": "PERA-GARD-6KPK",
+          "name": "Pera 6 Kapaklı Gardırop",
+          "variantText": "Beyaz Lake / Meşe, 270x60x210 cm",
+          "quantity": 2,
+          "price": 19500,
+          "discountRate": 22,
+          "kdvRate": 20,
+          "totalPrice": 30420
+        }
+      ],
+      "subtotal": 30420,
+      "discountTotal": 8580,
+      "kdvTotal": 6084,
+      "grandTotal": 36504,
+      "notes": "Bayi siparişi. 20.000 TL havale kaporası alındı.",
+      "createdAt": "2026-07-10T10:20:00.000Z",
+      "staffId": "staff-6",
+      "assignedStaffId": "staff-3",
+      "estimatedDeliveryDate": "2026-08-05",
+      "productionNotes": "Kapak menteşeleri yavaş kapanır (soft-close) olacak. Lake parlaklık: mat."
+    },
+    {
+      "id": "doc-6",
+      "type": "ORDER",
+      "documentNo": "SIP-2026-0006",
+      "customerId": "cust-7",
+      "date": "2026-07-12",
+      "dueDate": "2026-07-26",
+      "status": "WAREHOUSE",
+      "items": [
+        {
+          "productId": "prod-6",
+          "sku": "MIRA-YATAK-ANTR",
+          "name": "Mira Çift Kişilik Karyola",
+          "variantText": "Antrasit Dokuma, Gizli Ayak, 160x200",
+          "quantity": 1,
+          "price": 16900,
+          "discountRate": 0,
+          "kdvRate": 20,
+          "totalPrice": 16900
+        }
+      ],
+      "subtotal": 16900,
+      "discountTotal": 0,
+      "kdvTotal": 3380,
+      "grandTotal": 20280,
+      "notes": "Peşin ödeme alındı. Montaj dahildir.",
+      "createdAt": "2026-07-12T11:00:00.000Z",
+      "staffId": "staff-4",
+      "assignedStaffId": "staff-5",
+      "estimatedDeliveryDate": "2026-07-26",
+      "productionNotes": "Depoda hazır. Sevkiyat öncesi başlık kumaşı kontrol edilecek."
+    },
+    {
+      "id": "doc-7",
+      "type": "ORDER",
+      "documentNo": "SIP-2026-0007",
+      "customerId": "cust-4",
+      "date": "2026-07-08",
+      "dueDate": "2026-07-25",
+      "status": "READY_DELIVERY",
+      "items": [
+        {
+          "productId": "prod-8",
+          "sku": "LOTUS-BERJER-YSL",
+          "name": "Lotus Berjer",
+          "variantText": "Zümrüt Yeşili Kadife, Ahşap Tornalı Ayak",
+          "quantity": 1,
+          "price": 6400,
+          "discountRate": 0,
+          "kdvRate": 20,
+          "totalPrice": 6400
+        },
+        {
+          "productId": "prod-7",
+          "sku": "NORDIC-TV-CVZ",
+          "name": "Nordic TV Ünitesi",
+          "variantText": "Ceviz Kaplama, 180 cm",
+          "quantity": 1,
+          "price": 8200,
+          "discountRate": 0,
+          "kdvRate": 20,
+          "totalPrice": 8200
+        }
+      ],
+      "subtotal": 14600,
+      "discountTotal": 0,
+      "kdvTotal": 2920,
+      "grandTotal": 17520,
+      "notes": "Teslimat adresi: Çankaya / Ankara. Araç planlaması yapıldı.",
+      "createdAt": "2026-07-08T16:45:00.000Z",
+      "staffId": "staff-6",
+      "assignedStaffId": "staff-5",
+      "estimatedDeliveryDate": "2026-07-25",
+      "productionNotes": "Paketleme tamamlandı. 25.07 sabah sevkiyatına yüklenecek."
+    },
+    {
+      "id": "doc-8",
+      "type": "ORDER",
+      "documentNo": "SIP-2026-0008",
+      "customerId": "cust-1",
+      "date": "2026-06-30",
+      "dueDate": "2026-07-10",
+      "status": "DELIVERED",
+      "items": [
+        {
+          "productId": "prod-4",
+          "sku": "ARENA-SAND-KRM",
+          "name": "Arena Sandalye (Keten)",
+          "variantText": "Krem Keten, Konik Ahşap Ayak",
+          "quantity": 6,
+          "price": 2900,
+          "discountRate": 25,
+          "kdvRate": 20,
+          "totalPrice": 13050
+        }
+      ],
+      "subtotal": 13050,
+      "discountTotal": 4350,
+      "kdvTotal": 2610,
+      "grandTotal": 15660,
+      "notes": "Bayi iskontolu satış. 10.07.2026 tarihinde teslim edildi.",
+      "createdAt": "2026-06-30T09:00:00.000Z",
+      "staffId": "staff-4",
+      "assignedStaffId": "staff-5",
+      "estimatedDeliveryDate": "2026-07-10",
+      "productionNotes": "Teslimat tamamlandı, irsaliye imzalı arşivde."
+    },
+    {
+      "id": "doc-9",
+      "type": "INVOICE",
+      "documentNo": "FAT-2026-0009",
+      "customerId": "cust-5",
+      "date": "2026-07-18",
+      "dueDate": "2026-08-17",
+      "status": "PENDING",
+      "items": [
+        {
+          "productId": "prod-3",
+          "sku": "EGE-MASA-MESE",
+          "name": "Ege Masif Yemek Masası",
+          "variantText": "Doğal Meşe, X Metal Siyah",
+          "quantity": 3,
+          "price": 14500,
+          "discountRate": 20,
+          "kdvRate": 20,
+          "totalPrice": 34800
+        },
+        {
+          "productId": "prod-4",
+          "sku": "ARENA-SAND-KRM",
+          "name": "Arena Sandalye (Keten)",
+          "variantText": "Krem Keten, Konik Ahşap Ayak",
+          "quantity": 12,
+          "price": 2900,
+          "discountRate": 20,
+          "kdvRate": 20,
+          "totalPrice": 27840
+        }
+      ],
+      "subtotal": 62640,
+      "discountTotal": 15660,
+      "kdvTotal": 12528,
+      "grandTotal": 75168,
+      "notes": "Bayi toplu siparişi. 30.000 TL senet alındı, kalan bakiye 30 gün vadeli.",
+      "createdAt": "2026-07-18T09:30:00.000Z",
+      "staffId": "staff-4"
+    },
+    {
+      "id": "doc-10",
+      "type": "INVOICE",
+      "documentNo": "FAT-2026-0010",
+      "customerId": "cust-3",
+      "date": "2026-07-23",
+      "status": "PAID",
+      "items": [
+        {
+          "productId": "prod-10",
+          "sku": "LINA-KITAPLIK",
+          "name": "Lina Kitaplık",
+          "variantText": "Doğal Meşe, Metal Siyah Ayak",
+          "quantity": 1,
+          "price": 4700,
+          "discountRate": 0,
+          "kdvRate": 20,
+          "totalPrice": 4700
+        }
+      ],
+      "subtotal": 4700,
+      "discountTotal": 0,
+      "kdvTotal": 940,
+      "grandTotal": 5640,
+      "notes": "Mağazadan teslim alındı, pos ile ödendi.",
+      "createdAt": "2026-07-23T15:20:00.000Z",
+      "staffId": "staff-6"
+    },
+    {
+      "id": "doc-11",
+      "type": "INVOICE",
+      "documentNo": "FAT-2026-0011",
+      "customerId": "cust-8",
+      "date": "2026-07-24",
+      "status": "PAID",
+      "items": [
+        {
+          "productId": "prod-7",
+          "sku": "NORDIC-TV-CVZ",
+          "name": "Nordic TV Ünitesi",
+          "variantText": "Ceviz Kaplama, 180 cm",
+          "quantity": 1,
+          "price": 8200,
+          "discountRate": 0,
+          "kdvRate": 20,
+          "totalPrice": 8200
+        }
+      ],
+      "subtotal": 8200,
+      "discountTotal": 0,
+      "kdvTotal": 1640,
+      "grandTotal": 9840,
+      "notes": "Nakit satış. Aynı gün teslim edildi.",
+      "createdAt": "2026-07-24T10:05:00.000Z",
+      "staffId": "staff-4"
+    },
+    {
+      "id": "doc-12",
+      "type": "OFFER",
+      "documentNo": "TEK-2026-0012",
+      "customerId": "cust-6",
+      "date": "2026-07-20",
+      "status": "OFFER_ACCEPTED",
+      "items": [
+        {
+          "productId": "prod-2",
+          "sku": "CHESTER-01-GRS",
+          "name": "Chester Kadife Üçlü Koltuk",
+          "variantText": "Koyu Gri Kadife, Metal Siyah Ayak",
+          "quantity": 4,
+          "price": 22000,
+          "discountRate": 22,
+          "kdvRate": 20,
+          "totalPrice": 68640
+        }
+      ],
+      "subtotal": 68640,
+      "discountTotal": 19360,
+      "kdvTotal": 13728,
+      "grandTotal": 82368,
+      "notes": "Teklif kabul edildi, siparişe dönüştürülecek. Üretim planına alınacak.",
+      "createdAt": "2026-07-20T11:15:00.000Z",
+      "staffId": "staff-6"
+    },
+    {
+      "id": "doc-13",
+      "type": "OFFER",
+      "documentNo": "TEK-2026-0013",
+      "customerId": "cust-5",
+      "date": "2026-06-15",
+      "status": "OFFER_REJECTED",
+      "items": [
+        {
+          "productId": "prod-1",
+          "sku": "CHESTER-01-KRD",
+          "name": "Chester Deri Üçlü Koltuk",
+          "variantText": "Kiremit Deri, Ceviz Tornalı Ayak",
+          "quantity": 2,
+          "price": 28500,
+          "discountRate": 15,
+          "kdvRate": 20,
+          "totalPrice": 48450
+        }
+      ],
+      "subtotal": 48450,
+      "discountTotal": 8550,
+      "kdvTotal": 9690,
+      "grandTotal": 58140,
+      "notes": "Bayi fiyatı yüksek buldu, deri modelden vazgeçildi.",
+      "createdAt": "2026-06-15T14:30:00.000Z",
+      "staffId": "staff-4"
     }
   ],
   "staff": [
@@ -448,6 +977,40 @@
         "dealers.view"
       ],
       "createdAt": "2026-05-27T11:45:18.669Z"
+    },
+    {
+      "id": "staff-5",
+      "name": "Burak Şen",
+      "phone": "0542 555 6677",
+      "email": "burak.sen@furcrm.com",
+      "department": "Depo & Sevkiyat",
+      "role": "WAREHOUSE",
+      "salary": 32000,
+      "status": "ACTIVE",
+      "permissions": [
+        "products.view",
+        "documents.view"
+      ],
+      "createdAt": "2026-06-01T08:00:00.000Z"
+    },
+    {
+      "id": "staff-6",
+      "name": "Zeynep Arslan",
+      "phone": "0538 666 7788",
+      "email": "zeynep.arslan@furcrm.com",
+      "department": "Satış & Pazarlama",
+      "role": "SALES",
+      "salary": 36000,
+      "status": "ACTIVE",
+      "permissions": [
+        "products.view",
+        "customers.view",
+        "customers.edit",
+        "documents.view",
+        "documents.edit",
+        "dealers.view"
+      ],
+      "createdAt": "2026-06-15T09:00:00.000Z"
     }
   ],
   "interactions": [
@@ -472,6 +1035,196 @@
       "status": "PENDING",
       "staffId": "staff-4",
       "createdAt": "2026-07-03T11:45:18.669Z"
+    },
+    {
+      "id": "crm-3",
+      "customerId": "cust-5",
+      "date": "2026-07-15",
+      "type": "OFFER_REVISION",
+      "notes": "Yemek odası toplu sipariş teklifi revize edildi. İskonto %18'den %20'ye çekildi, bayi onayladı ve fatura kesildi.",
+      "status": "COMPLETED",
+      "staffId": "staff-4",
+      "createdAt": "2026-07-15T10:00:00.000Z"
+    },
+    {
+      "id": "crm-4",
+      "customerId": "cust-3",
+      "date": "2026-07-18",
+      "type": "COMPLAINT",
+      "notes": "Sipariş edilen Chester koltuğun teslim süresinin uzamasından şikayetçi. Üretimden güncel durum alınıp müşteriye bilgi verilecek.",
+      "nextFollowUpDate": "2026-07-25",
+      "status": "PENDING",
+      "staffId": "staff-4",
+      "createdAt": "2026-07-18T14:20:00.000Z"
+    },
+    {
+      "id": "crm-5",
+      "customerId": "cust-1",
+      "date": "2026-07-20",
+      "type": "COLLECTION_FOLLOW",
+      "notes": "FAT-2026-0001 kalan bakiyesi (60.000 TL üzeri) için tahsilat görüşmesi yapıldı. Ay sonuna kadar havale sözü alındı.",
+      "nextFollowUpDate": "2026-07-27",
+      "status": "PENDING",
+      "staffId": "staff-2",
+      "createdAt": "2026-07-20T09:40:00.000Z"
+    },
+    {
+      "id": "crm-6",
+      "customerId": "cust-6",
+      "date": "2026-07-21",
+      "type": "MEETING",
+      "notes": "Bayi yetkilileri showroom'u ziyaret etti. Chester kadife serisi için 4 adetlik teklif verildi ve aynı hafta kabul edildi.",
+      "status": "COMPLETED",
+      "staffId": "staff-6",
+      "createdAt": "2026-07-21T16:00:00.000Z"
+    },
+    {
+      "id": "crm-7",
+      "customerId": "cust-4",
+      "date": "2026-07-22",
+      "type": "PHONE",
+      "notes": "TEK-2026-0004 karyola teklifi için arandı. Eşiyle görüşüp bu hafta dönüş yapacak. Fiyatta ısrarcı olursa %8'e kadar iskonto onayı var.",
+      "nextFollowUpDate": "2026-07-24",
+      "status": "PENDING",
+      "staffId": "staff-6",
+      "createdAt": "2026-07-22T11:30:00.000Z"
+    },
+    {
+      "id": "crm-8",
+      "customerId": "cust-8",
+      "date": "2026-07-24",
+      "type": "PHONE",
+      "notes": "TV ünitesi teslimatı sonrası memnuniyet araması yapıldı. Müşteri kitaplık modelleriyle de ilgileniyor, katalog gönderildi.",
+      "status": "COMPLETED",
+      "staffId": "staff-4",
+      "createdAt": "2026-07-24T13:45:00.000Z"
+    }
+  ],
+  "installmentPlans": [
+    {
+      "id": "inst-1",
+      "customerId": "cust-3",
+      "title": "Chester Kadife Koltuk - Elden Taksit",
+      "totalAmount": 26400,
+      "downPayment": 10000,
+      "installments": [
+        {
+          "no": 1,
+          "dueDate": "2026-08-01",
+          "amount": 4100,
+          "paidAmount": 0,
+          "status": "PENDING"
+        },
+        {
+          "no": 2,
+          "dueDate": "2026-09-01",
+          "amount": 4100,
+          "paidAmount": 0,
+          "status": "PENDING"
+        },
+        {
+          "no": 3,
+          "dueDate": "2026-10-01",
+          "amount": 4100,
+          "paidAmount": 0,
+          "status": "PENDING"
+        },
+        {
+          "no": 4,
+          "dueDate": "2026-11-01",
+          "amount": 4100,
+          "paidAmount": 0,
+          "status": "PENDING"
+        }
+      ],
+      "notes": "SIP-2026-0003 siparişine bağlı veresiye planı. Kaparo nakit alındı.",
+      "status": "ACTIVE",
+      "createdAt": "2026-07-02T12:00:00.000Z"
+    },
+    {
+      "id": "inst-2",
+      "customerId": "cust-4",
+      "title": "Yatak Odası Takımı - Veresiye",
+      "totalAmount": 19200,
+      "downPayment": 4200,
+      "installments": [
+        {
+          "no": 1,
+          "dueDate": "2026-06-15",
+          "amount": 3000,
+          "paidAmount": 3000,
+          "paidDate": "2026-06-14",
+          "status": "PAID"
+        },
+        {
+          "no": 2,
+          "dueDate": "2026-07-15",
+          "amount": 3000,
+          "paidAmount": 1500,
+          "paidDate": "2026-07-16",
+          "status": "PARTIAL"
+        },
+        {
+          "no": 3,
+          "dueDate": "2026-08-15",
+          "amount": 3000,
+          "paidAmount": 0,
+          "status": "PENDING"
+        },
+        {
+          "no": 4,
+          "dueDate": "2026-09-15",
+          "amount": 3000,
+          "paidAmount": 0,
+          "status": "PENDING"
+        },
+        {
+          "no": 5,
+          "dueDate": "2026-10-15",
+          "amount": 3000,
+          "paidAmount": 0,
+          "status": "PENDING"
+        }
+      ],
+      "notes": "2. taksit kısmi ödendi, kalan 1.500 TL için müşteri arandı.",
+      "status": "ACTIVE",
+      "createdAt": "2026-05-15T10:00:00.000Z"
+    },
+    {
+      "id": "inst-3",
+      "customerId": "cust-7",
+      "title": "Mira Karyola - Kısa Vade Taksit",
+      "totalAmount": 12000,
+      "downPayment": 6000,
+      "installments": [
+        {
+          "no": 1,
+          "dueDate": "2026-05-10",
+          "amount": 2000,
+          "paidAmount": 2000,
+          "paidDate": "2026-05-09",
+          "status": "PAID"
+        },
+        {
+          "no": 2,
+          "dueDate": "2026-06-10",
+          "amount": 2000,
+          "paidAmount": 2000,
+          "paidDate": "2026-06-10",
+          "status": "PAID"
+        },
+        {
+          "no": 3,
+          "dueDate": "2026-07-10",
+          "amount": 2000,
+          "paidAmount": 2000,
+          "paidDate": "2026-07-08",
+          "status": "PAID"
+        }
+      ],
+      "notes": "Plan sorunsuz tamamlandı ve kapatıldı.",
+      "status": "COMPLETED",
+      "createdAt": "2026-04-10T09:00:00.000Z"
     }
   ]
 }

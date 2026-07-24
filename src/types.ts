@@ -108,6 +108,30 @@ export interface Document {
   productionNotes?: string; // Üretim özel notları (Örn: Döşemede nubuk kumaş çift dikiş olacak)
 }
 
+export type InstallmentStatus = 'PENDING' | 'PARTIAL' | 'PAID';
+// Bekliyor, Kısmi Ödendi, Ödendi
+
+export interface Installment {
+  no: number;           // Taksit Sırası (1, 2, 3...)
+  dueDate: string;      // Vade Tarihi
+  amount: number;       // Taksit Tutarı
+  paidAmount: number;   // Ödenen Tutar (kısmi ödeme desteklenir)
+  paidDate?: string;    // Son Ödeme Tarihi
+  status: InstallmentStatus;
+}
+
+export interface InstallmentPlan {
+  id: string;
+  customerId: string;
+  title: string;          // Açıklama (Örn: Chester Koltuk Takımı - Elden Taksit)
+  totalAmount: number;    // Toplam Veresiye Tutarı
+  downPayment: number;    // Peşinat (Elden alınan kaparo)
+  installments: Installment[];
+  notes?: string;
+  status: 'ACTIVE' | 'COMPLETED'; // Devam Ediyor, Kapandı
+  createdAt: string;
+}
+
 export interface CrmInteraction {
   id: string;
   customerId: string;
