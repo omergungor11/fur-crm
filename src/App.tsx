@@ -64,6 +64,16 @@ import StaffPerformancePanel from './components/StaffPerformancePanel';
 import CrmInteractionsPanel from './components/CrmInteractionsPanel';
 import InstallmentsPanel from './components/InstallmentsPanel';
 import { CrmInteraction } from './types';
+import {
+  calculateMockDashboardStats,
+  initialMockCustomers,
+  initialMockDocuments,
+  initialMockInstallments,
+  initialMockInteractions,
+  initialMockProducts,
+  initialMockStaff,
+  initialMockTransactions
+} from './mockData';
 
 export default function App() {
   // Current active tab
@@ -80,6 +90,7 @@ export default function App() {
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [usingMockData, setUsingMockData] = useState<boolean>(false);
 
   // Search & Filter state
   const [productSearch, setProductSearch] = useState('');
@@ -183,15 +194,23 @@ export default function App() {
     setLoading(true);
     setErrorMsg(null);
     try {
+      const fetchJson = async (url: string) => {
+        const response = await fetch(url);
+        if (!response.ok) {
+          throw new Error(`${url} isteği ${response.status} ile başarısız oldu.`);
+        }
+        return response.json();
+      };
+
       const [resProd, resCust, resTx, resDoc, resStats, resStaff, resInteractions, resInstallments] = await Promise.all([
-        fetch('/api/products').then(r => r.json()),
-        fetch('/api/customers').then(r => r.json()),
-        fetch('/api/transactions').then(r => r.json()),
-        fetch('/api/documents').then(r => r.json()),
-        fetch('/api/dashboard').then(r => r.json()),
-        fetch('/api/staff').then(r => r.json()),
-        fetch('/api/interactions').then(r => r.json()),
-        fetch('/api/installments').then(r => r.json())
+        fetchJson('/api/products'),
+        fetchJson('/api/customers'),
+        fetchJson('/api/transactions'),
+        fetchJson('/api/documents'),
+        fetchJson('/api/dashboard'),
+        fetchJson('/api/staff'),
+        fetchJson('/api/interactions'),
+        fetchJson('/api/installments')
       ]);
 
       if (Array.isArray(resProd)) setProducts(resProd);
@@ -202,9 +221,25 @@ export default function App() {
       if (Array.isArray(resInteractions)) setInteractions(resInteractions);
       if (Array.isArray(resInstallments)) setInstallmentPlans(resInstallments);
       if (resStats && !resStats.error) setStats(resStats);
+      setUsingMockData(false);
     } catch (err) {
-      console.error('Error fetching data from API:', err);
-      setErrorMsg('Veriler sunucudan yüklenirken bir hata oluştu. Lütfen sayfayı yenileyiniz.');
+      console.warn('API kullanılamıyor; demo verileri yükleniyor.', err);
+
+      const mockProducts = structuredClone(initialMockProducts);
+      const mockCustomers = structuredClone(initialMockCustomers);
+      const mockTransactions = structuredClone(initialMockTransactions);
+      const mockDocuments = structuredClone(initialMockDocuments);
+
+      setProducts(mockProducts);
+      setCustomers(mockCustomers);
+      setTransactions(mockTransactions);
+      setDocuments(mockDocuments);
+      setStaff(structuredClone(initialMockStaff));
+      setInteractions(structuredClone(initialMockInteractions));
+      setInstallmentPlans(structuredClone(initialMockInstallments));
+      setStats(calculateMockDashboardStats(mockProducts, mockCustomers, mockTransactions, mockDocuments));
+      setUsingMockData(true);
+      setErrorMsg(null);
     } finally {
       setLoading(false);
     }
@@ -1012,8 +1047,8 @@ export default function App() {
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-[#D4A373]' : ''}`} />
             </button>
             <div className="bg-white px-4 py-2 rounded-xl text-xs font-medium border border-[#E6E0D5] flex items-center gap-2 text-[#3E362E]">
-              <span className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
-              Bulut Sunucu Bağlantısı Aktif
+              <span className={`w-2.5 h-2.5 rounded-full animate-pulse ${usingMockData ? 'bg-amber-500' : 'bg-emerald-500'}`}></span>
+              {usingMockData ? 'Demo Veri Modu Aktif' : 'Bulut Sunucu Bağlantısı Aktif'}
             </div>
           </div>
         </header>
